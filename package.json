@@ -1,0 +1,10 @@
+{
+  "name": "color-match-grid-escape",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/run-tests.mjs",
+    "solve": "node tools/solve-levels.mjs"
+  }
+}

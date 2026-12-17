@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Color Match · Grid Escape</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-root">
+    <!-- SCREEN 1: HOME -->
+    <section id="screen-home" class="screen screen-home active" aria-label="Trang chủ">
+      <div class="home-center">
+        <h1 class="game-title">COLOR MATCH</h1>
+        <div class="home-actions">
+          <button id="btn-start" class="btn btn-primary btn-start" type="button">Bắt đầu</button>
+          <button id="btn-create-level" class="btn btn-outline btn-start" type="button">Tạo và kiểm tra màn chơi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: LEVEL SELECT GRID (Chơi game) -->
+    <section id="screen-levels" class="screen screen-levels" aria-label="Chọn màn chơi">
+      <div class="levels-container">
+        <header class="levels-header">
+          <h2>Chọn màn chơi</h2>
+          <div class="levels-header-actions">
+            <button id="levels-btn-home" class="btn btn-outline" type="button">Trang chủ</button>
+          </div>
+        </header>
+        <div id="level-grid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: GAMEPLAY -->
+    <section id="screen-play" class="screen screen-play" aria-label="Màn chơi">
+      <div class="play-layout">
+        <div id="play-main" class="play-main">
+          <header class="play-header">
+            <h2 id="play-level-title" class="play-level-title">Màn 1</h2>
+          </header>
+
+          <div id="tutorial-banner" class="tutorial-banner hidden" aria-live="polite">
+            <span id="tutorial-text"></span>
+          </div>
+
+          <div class="board-stage">
+            <div id="board-grid" class="board-grid" role="grid"></div>
+            <div id="toast-hint" class="toast-hint" aria-live="polite"></div>
+          </div>
+
+          <div id="tray-dock" class="tray-dock" aria-label="Khay ghép">
+            <div id="tray-slots" class="tray-slots"></div>
+          </div>
+        </div>
+
+        <aside class="play-side-controls play-icon-bar" aria-label="Điều khiển trò chơi">
+          <button id="play-btn-menu" class="icon-action-btn" type="button" title="Menu chọn màn" aria-label="Menu chọn màn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+          <button id="btn-restart" class="icon-action-btn" type="button" title="Chơi lại (R)" aria-label="Chơi lại">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+          <button id="btn-sound" class="icon-action-btn" type="button" title="Bật/Tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="22" y1="9" x2="16" y2="15"></line>
+              <line x1="16" y1="9" x2="22" y2="15"></line>
+            </svg>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: EDITOR HUB (Menu chọn màn để sửa + ô dấu + tạo mới + nút chỉnh cỡ ô góc trái trên) -->
+    <section id="screen-editor-hub" class="screen screen-levels" aria-label="Tạo và kiểm tra màn chơi">
+      <div class="levels-container">
+        <header class="levels-header">
+          <div class="levels-header-left">
+            <button id="hub-btn-size" class="btn btn-sm btn-outline" type="button" title="Đổi kích thước các ô màn chơi">Cỡ: Vừa</button>
+          </div>
+          <div class="levels-header-actions">
+            <button id="hub-btn-reset-defaults" class="btn btn-sm btn-outline hidden" type="button">Khôi phục 5 màn mặc định</button>
+            <button id="hub-btn-home" class="btn btn-sm btn-outline" type="button">Trang chủ</button>
+          </div>
+        </header>
+        <div id="editor-hub-grid" class="level-grid grid-size-md"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: LEVEL EDITOR (Bỏ header Trình tạo map, 2 hàng công cụ riêng) -->
+    <section id="screen-editor" class="screen screen-editor" aria-label="Chỉnh sửa màn chơi">
+      <div class="play-layout editor-layout">
+        <div class="play-main editor-main">
+          <div class="editor-top-bar">
+            <span id="editor-mode-label" class="editor-mode-label">Màn mới</span>
+            <div class="editor-rows-control">
+              <button id="editor-rows-minus" class="btn btn-sm btn-outline" type="button">-</button>
+              <span id="editor-rows-label" class="editor-rows-label">4 × 7</span>
+              <button id="editor-rows-plus" class="btn btn-sm btn-outline" type="button">+</button>
+            </div>
+          </div>
+
+          <!-- Hàng 1: Các màu -->
+          <div id="editor-palette-colors" class="editor-row editor-row-colors" aria-label="Chọn màu"></div>
+
+          <!-- Hàng 2: Cơ chế + Tổ hợp 3 nút (Hoàn tác, Gôm, Xóa tất cả) -->
+          <div id="editor-palette-tools" class="editor-row editor-row-tools" aria-label="Cơ chế và công cụ xóa"></div>
+
+          <div class="board-stage editor-stage">
+            <div id="editor-grid" class="board-grid" role="grid"></div>
+          </div>
+
+          <div id="editor-counts" class="editor-counts"></div>
+          <div id="editor-status" class="editor-status" aria-live="polite"></div>
+        </div>
+
+        <aside class="play-side-controls editor-side-controls" aria-label="Thao tác trình tạo màn">
+          <button id="editor-btn-save" class="btn btn-primary" type="button">Lưu</button>
+          <button id="editor-btn-check" class="btn btn-side" type="button">Kiểm tra</button>
+          <button id="editor-btn-import" class="btn btn-side" type="button">Nhập file màn</button>
+          <input id="editor-file-input" type="file" accept=".json,application/json" hidden />
+          <button id="editor-btn-export" class="btn btn-side" type="button">Xuất file màn</button>
+          <button id="editor-btn-delete" class="btn btn-danger-outline hidden" type="button">Xóa màn này</button>
+          <button id="editor-btn-back" class="btn btn-side" type="button">Quay lại</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMPACT VICTORY / DEFEAT POPUP (Chỉ Thành công / Thất bại + nút icon SVG) -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-card" class="modal-card">
+      <div class="modal-emblem-wrap" aria-hidden="true">
+        <svg id="modal-emblem-win" class="modal-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <svg id="modal-emblem-lose" class="modal-emblem hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </div>
+      <h2 id="modal-title"></h2>
+      <div class="modal-icon-actions">
+        <button id="modal-btn-restart" class="icon-action-btn modal-icon-btn" type="button" title="Chơi lại" aria-label="Chơi lại">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+        <button id="modal-btn-levels" class="icon-action-btn modal-icon-btn" type="button" title="Chọn màn" aria-label="Chọn màn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </button>
+        <button id="modal-btn-next" class="icon-action-btn modal-icon-btn modal-icon-primary" type="button" title="Màn tiếp theo" aria-label="Màn tiếp theo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST-TIME EDITOR NOTICE POPUP -->
+  <div id="editor-notice-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editor-notice-title">
+    <div class="modal-card modal-notice">
+      <h2 id="editor-notice-title">Lưu ý</h2>
+      <p class="modal-notice-text">
+        Các màn chơi hiện lưu trữ dưới dạng file JSON cục bộ. Khi chơi qua GitHub Web, chỉ chức năng kiểm tra các màn mặc định và tải file JSON là hoạt động trực tiếp; giao diện tạo màn chỉ minh họa (demo) thao tác chỉnh sửa đơn giản các màn.
+      </p>
+      <button id="editor-notice-ok" class="btn btn-primary btn-modal-main" type="button">Đã hiểu</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

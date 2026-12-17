@@ -1,0 +1,13 @@
+{
+  "levelId": 5,
+  "trayCapacity": 7,
+  "grid": [
+    "C P R B Y G C",
+    "P # # ?C # # P",
+    "G R B ?P Y R B",
+    "Y # C ?G C # G",
+    "B # P ?Y R # Y",
+    "# LR kG # LB P #",
+    "# G B C R Y #"
+  ]
+}

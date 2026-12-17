@@ -1,0 +1,19 @@
+{
+  "levelId": 1,
+  "trayCapacity": 7,
+  "tutorial": [
+    {
+      "targets": [[2, 2], [2, 3], [2, 4]],
+      "text": "Chạm 3 ô Đỏ ở hàng dưới cùng để ghép 3."
+    },
+    {
+      "targets": [[1, 2], [1, 3], [1, 4]],
+      "text": "Hàng phía trên đã mở khóa. Tiếp tục chọn từ dưới lên."
+    }
+  ],
+  "grid": [
+    "# # B B B # #",
+    "# # R R R # #",
+    "# # R R R # #"
+  ]
+}
